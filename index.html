@@ -10,21 +10,21 @@ canvas{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none}
 <body><canvas id="c"></canvas><div id="hint">ЗАЖМИ</div>
 <script>
 const c=document.getElementById('c'),x=c.getContext('2d'),hint=document.getElementById('hint');
-let W,H,rose=[],text=[],held=false,k=0,yaw=0,pitch=.45,px=0,py=0,last=performance.now();
+let W,H,rose=[],text=[],held=false,k=0,yaw=0,pitch=.42,px=0,py=0,last=performance.now();
 const R=(a,b)=>a+Math.random()*(b-a),TAU=Math.PI*2;
 function add(X,Y,Z,hue,light,list=rose){
  list.push({X,Y,Z,hue,light,sx:R(-.2,1.2),sy:R(-.1,1.1),ch:Math.random()<.5?'0':'1',ph:R(0,TAU),d:R(0,.35)});
 }
 // лепестки: по кругам, внутренние закрытые, внешние раскрытые
-[[3,.16,.62,0],[4,.3,.62,.9],[5,.48,.56,.3],[5,.68,.44,1],[6,.9,.3,.2]].forEach(([n,rad,height,turn],layer)=>{
+[[3,.13,.8,0],[3,.23,.78,1],[3,.34,.7,.4],[4,.46,.6,1.2],[5,.6,.46,.2]].forEach(([n,rad,height,turn],layer)=>{
  for(let p=0;p<n;p++){
   const a0=turn+p*TAU/n,wide=TAU/n*.75,hue=R(330,358);
-  for(let i=0;i<110;i++){
-   const v=Math.sqrt(Math.random()),u=R(-1,1),edge=v>.9||Math.abs(u)>.88;
+  for(let i=0;i<60+layer*35;i++){
+   const v=Math.sqrt(Math.random()),u=R(-1,1),edge=v>.92;
    const a=a0+u*wide*Math.sin(Math.min(1,v*1.15)*Math.PI*.62);
    const r=rad*Math.sin(v*Math.PI/2)+layer*.03*v*v*v;
-   const y=height*v*(1-.15*u*u)-.05*layer;
-   add(r*Math.cos(a),y,r*Math.sin(a),hue+R(-8,8),(edge?70:38+v*16)+R(-4,4));
+   const y=height*v*(1-.3*u*u*u*u)-.05*layer;
+   add(r*Math.cos(a),y,r*Math.sin(a),hue+R(-8,8),(edge?76:22+v*24)+R(-3,3));
   }
  }
 });
